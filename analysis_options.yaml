@@ -1,0 +1,22 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+  errors:
+    # Flutter ≥ 3.47 marque package:flutter/material.dart comme déprécié au profit
+    # du package material_ui. La spécification n'autorise que http et provider :
+    # on garde material.dart (celui des diapos) et on masque cet avertissement.
+    deprecated_member_use: ignore
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # « const partout où c'est possible » (section 2 de la spécification)
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
